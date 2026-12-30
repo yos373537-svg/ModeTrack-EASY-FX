@@ -24,7 +24,7 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout makeLayout() {
     l.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"on"+juce::String(i),1}, fxNames[i], false));
   for (auto& d : defs) {
     juce::ParameterID id{d.id,1};
-    juce::String name = (d.fx < 0 ? juce::String() : juce::String(fxNames[d.fx])+" ") + juce::CharPointer_UTF8(d.name);
+      juce::String name = (d.fx < 0 ? juce::String() : juce::String(fxNames[d.fx])+" ") + juce::String(juce::CharPointer_UTF8(d.name));
     if (d.choices) l.add(std::make_unique<juce::AudioParameterChoice>(id, name, juce::StringArray::fromTokens(d.choices, ",", ""), (int)d.def));
     else l.add(std::make_unique<juce::AudioParameterFloat>(id, name, juce::NormalisableRange<float>(d.lo,d.hi,0.001f*(d.hi-d.lo)), d.def));
   }
