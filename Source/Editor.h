@@ -8,7 +8,8 @@ struct Look : juce::LookAndFeel_V4 {
     auto r = juce::Rectangle<float>((float)x,(float)y,(float)w,(float)h); auto c = r.getCentre(); float rad = juce::jmin(r.getWidth(), r.getHeight())*.5f - 3;
     float a = a0 + v*(a1-a0); juce::Path arc; arc.addCentredArc(c.x,c.y,rad+1,rad+1,0,a0,a,true);
     g.setColour(blue); g.strokePath(arc, juce::PathStrokeType(2.5f));
-    g.setGradientFill({juce::Colour(0xff555a63), c.x, c.y-rad, coal, c.x, c.y+rad, false}); g.fillEllipse(c.x-rad+3, c.y-rad+3, 2*rad-6, 2*rad-6);
+    juce::ColourGradient grad(juce::Colour(0xff555a63), c.x, c.y-rad, coal, c.x, c.y+rad, false);
+    g.setGradientFill(grad); g.fillEllipse(c.x-rad+3, c.y-rad+3, 2*rad-6, 2*rad-6);
     g.setColour(amber); g.drawLine({c.getPointOnCircumference(rad*.3f, a), c.getPointOnCircumference(rad-5, a)}, 2.5f); }
 };
 struct Wave : juce::Component, juce::Timer {
